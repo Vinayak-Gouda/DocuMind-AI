@@ -112,3 +112,23 @@ npm run dev
 
 Open `http://localhost:5173`. Vite proxies `/api` requests to the backend at
 `http://127.0.0.1:8000`.
+
+## Run with Docker Compose
+
+Install Docker Desktop, then start the services from the project root:
+
+```powershell
+docker compose up --build
+```
+
+Pull the Ollama models the first time:
+
+```powershell
+docker compose exec ollama ollama pull nomic-embed-text
+docker compose exec ollama ollama pull llama3.2:3b
+```
+
+Open `http://localhost:5173`. The API and Swagger UI are available at
+`http://localhost:8000` and `http://localhost:8000/docs`. Uploaded files and
+the ChromaDB index are saved under `data`; Ollama models are saved in a Docker
+volume. Stop the services with `docker compose down`.
