@@ -4,6 +4,22 @@ services:
     volumes:
       - ollama_data:/root/.ollama
 
+  ollama-init:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until ollama list >/dev/null 2>&1; do
+          sleep 2
+        done
+        ollama pull nomic-embed-text:latest
+        ollama pull llama3.2:3b
+    restart: "no"
+
   backend:
     build:
       context: .
@@ -14,6 +30,7 @@ services:
       UPLOAD_PATH: /app/data/uploads
     depends_on:
       - ollama
+      - ollama-init
     ports:
       - "8000:8000"
     volumes:
